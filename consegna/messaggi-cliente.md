@@ -1,7 +1,7 @@
 # Messaggi per Rossi&Rossi
 
-Link demo (attivo dopo aver abilitato GitHub Pages sul repo):
-**https://andreagalanti91.github.io/rossierossi/preview-b/**
+Link demo:
+**https://andreagalanti91.github.io/rossierossi/**
 
 ---
 
@@ -14,7 +14,7 @@ Buongiorno,
 sono Andrea Galanti. Seguo Rossi&Rossi su Instagram e ho preparato, senza impegno, una demo di come potrebbe essere il vostro e-commerce.
 
 Potete vederla qui, da computer o da telefono:
-https://andreagalanti91.github.io/rossierossi/preview-b/
+https://andreagalanti91.github.io/rossierossi/
 
 Cosa trovate nella demo:
 - **Homepage** con le vostre foto e i video del negozio presi dal profilo Instagram (il look "British attitude" e il video di Via Trento).
@@ -40,7 +40,7 @@ Andrea Galanti
 Buongiorno! Sono Andrea Galanti 👋
 Ho preparato una demo gratuita di come potrebbe essere l'e-commerce di Rossi&Rossi, con le vostre foto, i video del negozio e i vostri marchi.
 
-👉 https://andreagalanti91.github.io/rossierossi/preview-b/
+👉 https://andreagalanti91.github.io/rossierossi/
 
 Si vede bene anche dal telefono. Ci sono catalogo, scheda prodotto, carrello con ritiro in negozio e il pulsante per prenotare una consulenza gratuita.
 
@@ -50,5 +50,5 @@ Se vi piace, passo in negozio a mostrarvela: bastano 20 minuti. Fatemi sapere qu
 
 ## WhatsApp breve (follow-up dopo 3–4 giorni)
 
-Buongiorno, sono Andrea. Avete avuto modo di vedere la demo del sito? 👉 https://andreagalanti91.github.io/rossierossi/preview-b/
+Buongiorno, sono Andrea. Avete avuto modo di vedere la demo del sito? 👉 https://andreagalanti91.github.io/rossierossi/
 Se volete, passo in Via Trento questa settimana per mostrarvela.
