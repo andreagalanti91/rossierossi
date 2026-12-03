@@ -119,29 +119,19 @@
     <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
     <span>Prenota consulenza gratuita<small>In negozio, Via Trento 60</small></span></a>`);
 
-  /* ---------- Video: autoplay muto, pausa accessibile, niente autoplay con riduzione movimento ---------- */
+  /* ---------- Video: autoplay muto in loop, con pulsante pausa ---------- */
   const ICP = { play: '<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>', pause: '<svg viewBox="0 0 14 14"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg>' };
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const autoVids = [];
   $$("video[data-auto]").forEach((v) => {
+    v.muted = true; // necessario perché i browser consentano l'autoplay
     const btn = v.parentElement.querySelector("[data-vid]");
     const sync = () => { if (!btn) return; btn.innerHTML = v.paused ? ICP.play : ICP.pause; btn.setAttribute("aria-label", v.paused ? "Riproduci il video" : "Metti in pausa il video"); };
     v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
     btn?.addEventListener("click", () => { v.dataset.user = v.paused ? "" : "paused"; v.paused ? v.play() : v.pause(); });
-    if (reduce) return;
-    autoVids.push(v);
+    const go = () => { if (v.dataset.user !== "paused" && v.paused) v.play().catch(() => {}); };
+    go(); v.addEventListener("canplay", go, { once: true });
+    // se il browser blocca l'autoplay (es. risparmio energetico), riparte al primo tocco o scroll
+    ["touchstart", "scroll", "click"].forEach((ev) => addEventListener(ev, go, { once: true, passive: true }));
   });
-  // parte solo quando è visibile, per non consumare dati su mobile
-  function checkVids() {
-    autoVids.forEach((v) => {
-      const r = v.getBoundingClientRect(), vis = r.bottom > innerHeight * 0.15 && r.top < innerHeight * 0.85;
-      if (vis && v.paused && v.dataset.user !== "paused") v.play().catch(() => {});
-      else if (!vis && !v.paused) v.pause();
-    });
-  }
-  let vTick;
-  addEventListener("scroll", () => { cancelAnimationFrame(vTick); vTick = requestAnimationFrame(checkVids); }, { passive: true });
-  addEventListener("resize", checkVids); addEventListener("load", checkVids); checkVids();
 
   /* ---------- Carrello ---------- */
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2400); }

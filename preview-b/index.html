@@ -71,9 +71,20 @@
   .store .ctas { display:flex; gap:10px; flex-wrap:wrap; }
 
   .ig { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
-  .ig a { aspect-ratio:1; overflow:hidden; background:var(--stone); position:relative; }
+  .ig a { aspect-ratio:3/4; overflow:hidden; background:var(--stone); position:relative; color:#fff; }
   .ig img { transition:transform .8s var(--ease); }
   .ig a:hover img { transform:scale(1.05); }
+  .ig-kind { position:absolute; top:10px; right:10px; width:28px; height:28px; display:grid; place-items:center; }
+  .ig-kind svg { width:20px; height:20px; fill:#fff; filter:drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
+  .ig-cap { position:absolute; inset:auto 0 0 0; padding:40px 14px 14px; font-size:13px; line-height:1.35; background:linear-gradient(0deg,rgba(20,22,18,.75),rgba(20,22,18,0)); opacity:0; transform:translateY(8px); transition:.3s var(--ease); }
+  .ig-cap small { display:block; font-size:12px; opacity:.75; margin-bottom:2px; }
+  .ig a:hover .ig-cap, .ig a:focus-visible .ig-cap { opacity:1; transform:none; }
+  @media (hover:none) { .ig-cap { display:none; } }
+  @media (max-width:600px) {
+    .ig { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:44%; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-right:calc(-1 * var(--g)); padding-right:var(--g); }
+    .ig::-webkit-scrollbar { display:none; }
+    .ig a { scroll-snap-align:start; }
+  }
 
   @media (max-width:900px) {
     .hero { grid-template-columns:1fr; height:auto; min-height:0; }
@@ -138,7 +149,7 @@
 
   <section class="sec" id="look"><div class="wrap">
     <div class="look">
-      <figure class="vid"><video data-auto muted loop playsinline preload="metadata" aria-label="Video del look British attitude"><source src="media/look.mp4#t=0.1" type="video/mp4" /></video>
+      <figure class="vid"><video data-auto autoplay muted loop playsinline preload="auto" aria-label="Video del look British attitude"><source src="media/look.mp4" type="video/mp4" /></video>
         <button type="button" class="vid-btn" data-vid aria-label="Metti in pausa il video"></button></figure>
       <div>
         <h2 id="look-title"></h2>
@@ -156,7 +167,7 @@
   </div></section>
 
   <section class="sec" id="negozio"><div class="store">
-    <figure class="vid"><video data-auto muted loop playsinline preload="metadata" aria-label="Video dal negozio Rossi&Rossi"><source src="media/negozio.mp4#t=0.1" type="video/mp4" /></video>
+    <figure class="vid"><video data-auto autoplay muted loop playsinline preload="auto" aria-label="Video dal negozio Rossi&Rossi"><source src="media/negozio.mp4" type="video/mp4" /></video>
       <button type="button" class="vid-btn" data-vid aria-label="Metti in pausa il video"></button></figure>
     <div class="txt">
       <span class="since">1991</span>
@@ -213,8 +224,24 @@
 
   $("#brands").innerHTML = brands.map((b) => `<a href="catalogo.html?brand=${encodeURIComponent(b)}" aria-label="Vedi i capi ${b}">${B.logo(b)}</a>`).join("");
 
-  const igImgs = [RR.hero[0], RR.byId("exton-chelsea").img, RR.hero[3], RR.byId("mulish-peacoat").img];
-  $("#ig").innerHTML = igImgs.map((s, i) => `<a href="${store.instagram}" target="_blank" rel="noopener" aria-label="Post Instagram ${i + 1}"><img src="${B.small(s, 500)}" alt="" loading="lazy" /></a>`).join("");
+  // Ultimi post reali del profilo @rossierossi_menswear (anteprime in media/ig)
+  const IG = [
+    ["p/DgR3rvRCLl4", "28 nov", "post", "Giubbotto Belstaff, un classico del guardaroba maschile"],
+    ["p/DgMvECuiAOn", "26 nov", "post", "Il Pantalone Mondiale di Jeckerson"],
+    ["reel/DgKX2oCh88n", "25 nov", "reel", "New outfit: puffer Markup, overshirt Mulish, sneaker AMA Brand"],
+    ["reel/Df-CEKYoGQN", "20 nov", "reel", "Look street: shearling Seinse, denim Roy Roger's"],
+    ["reel/Df6-RD9IOFz", "19 nov", "reel", "Look british: peacoat Mulish, blazer Alessandro Gilles"],
+    ["reel/Df2gMbrIcWs", "17 nov", "reel", "Quattro cappotti, quattro stili per l'inverno"],
+    ["p/DfU8YHRCIz6", "4 nov", "post", "British attitude: Seinse, Impure ed Exton"],
+    ["reel/DfUT44zI3ux", "4 nov", "reel", "British attitude, il video"],
+  ];
+  const reelIc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  $("#ig").innerHTML = IG.map(([path, date, kind, text], i) => `
+    <a href="https://www.instagram.com/rossierossi_menswear/${path}/" target="_blank" rel="noopener" aria-label="${kind === "reel" ? "Reel" : "Post"} del ${date}: ${text}">
+      <img src="media/ig/ig${i + 1}.jpg" alt="" loading="lazy" />
+      ${kind === "reel" ? `<span class="ig-kind">${reelIc}</span>` : ""}
+      <span class="ig-cap"><small>${date}</small>${text}</span>
+    </a>`).join("");
 </script>
 </body>
 </html>
