@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rossi&amp;Rossi — Abbigliamento uomo a Poggibonsi</title>
+<meta name="description" content="Abbigliamento uomo a Poggibonsi dal 1991. Belstaff, Seinse, Impure, Exton, Jeckerson e altri marchi selezionati." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/b.css" />
+<style>
+  .hero { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); height:min(calc(100vh - 104px),820px); min-height:540px; }
+  .hero-txt { display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(32px,5vw,72px) var(--g); }
+  .hero-img { position:relative; overflow:hidden; background:var(--stone); }
+  .hero-img img { object-position:50% 22%; transform:scale(1.05); animation:settle 1.8s var(--ease) forwards; }
+  @keyframes settle { to { transform:none; } }
+  .hero-img figcaption { position:absolute; right:16px; bottom:16px; background:#fff; padding:10px 14px; font-size:13px; display:flex; gap:12px; align-items:center; }
+  .hero-img figcaption a { border-bottom:1px solid; }
+  .hero small { display:block; font-size:14px; color:var(--mute); margin-bottom:18px; }
+  .hero h1 { font-family:var(--serif); font-weight:300; font-size:clamp(46px,5.6vw,92px); line-height:.96; letter-spacing:-.03em; }
+  .hero p { margin:22px 0 30px; font-size:17px; max-width:36ch; color:var(--ink-2); }
+  .hero .ctas { display:flex; gap:10px; flex-wrap:wrap; }
+
+  .perks { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+  .perks li { padding:22px var(--g); font-size:14px; border-right:1px solid var(--line); }
+  .perks li:last-child { border-right:0; }
+  .perks strong { display:block; font-weight:500; }
+  .perks span { color:var(--mute); font-size:13px; }
+
+  .cats { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .cat figure { aspect-ratio:4/5; background:var(--stone); overflow:hidden; }
+  .cat img { transition:transform .8s var(--ease); }
+  .cat:hover img { transform:scale(1.04); }
+  .cat div { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; }
+  .cat span { font-family:var(--serif); font-size:22px; }
+  .cat small { color:var(--mute); font-size:13px; }
+
+  .look { display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(24px,5vw,80px); align-items:center; }
+  .look figure { aspect-ratio:4/5; overflow:hidden; background:var(--stone); position:relative; }
+  .look figcaption { position:absolute; left:16px; bottom:16px; background:#fff; padding:6px 12px; font-size:13px; }
+  .look h2 { font-family:var(--serif); font-style:italic; font-weight:300; font-size:clamp(42px,5vw,72px); line-height:1; letter-spacing:-.02em; }
+  .look .lede { color:var(--mute); margin:14px 0 28px; max-width:44ch; font-size:16px; }
+  .look-list { border-top:1px solid var(--line); }
+  .look-list li { display:grid; grid-template-columns:64px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+  .look-list img { aspect-ratio:4/5; height:auto; background:var(--stone); }
+  .look-list b { display:block; font-weight:500; font-size:13px; color:var(--mute); }
+  .look-list a { font-family:var(--serif); font-size:18px; line-height:1.2; }
+  .look-list a:hover { color:var(--cypress); }
+  .look-list .r { display:flex; flex-direction:column; align-items:end; gap:6px; font-size:14px; }
+  .look-list select { border:1px solid var(--line); padding:6px 8px; background:#fff; font-size:13px; }
+  .look-list select.miss { border-color:var(--warn); }
+  .look .tot { display:flex; justify-content:space-between; align-items:center; margin-top:24px; gap:16px; flex-wrap:wrap; }
+  .look .tot span { font-size:15px; }
+  .look .err { color:var(--warn); font-size:13px; margin-top:10px; min-height:1.3em; }
+
+  .brands { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+  .brands a { display:flex; flex-direction:column; justify-content:space-between; min-height:120px; padding:18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); transition:background .2s; }
+  .brands a:hover { background:var(--stone); }
+  .brands span { font-family:var(--serif); font-size:26px; line-height:1.1; }
+  .brands small { color:var(--mute); font-size:13px; }
+
+  .store { display:grid; grid-template-columns:1fr 1fr; background:var(--stone); }
+  .store figure { min-height:520px; overflow:hidden; }
+  .store .txt { padding:clamp(32px,6vw,96px); display:flex; flex-direction:column; justify-content:center; }
+  .store .since { font-family:var(--serif); font-size:clamp(64px,8vw,120px); font-weight:300; line-height:.9; color:var(--cypress); letter-spacing:-.03em; }
+  .store h2 { font-family:var(--serif); font-weight:300; font-size:clamp(30px,3.4vw,46px); line-height:1.05; margin:18px 0 16px; }
+  .store p { color:var(--ink-2); max-width:46ch; }
+  .store ul { margin:24px 0 32px; display:grid; gap:10px; font-size:14px; }
+  .store li { padding-left:22px; position:relative; }
+  .store li::before { content:""; position:absolute; left:0; top:.6em; width:10px; height:1px; background:var(--cypress); }
+  .store .ctas { display:flex; gap:10px; flex-wrap:wrap; }
+
+  .ig { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .ig a { aspect-ratio:1; overflow:hidden; background:var(--stone); position:relative; }
+  .ig img { transition:transform .8s var(--ease); }
+  .ig a:hover img { transform:scale(1.05); }
+
+  @media (max-width:900px) {
+    .hero { grid-template-columns:1fr; height:auto; min-height:0; }
+    .hero-img { order:-1; aspect-ratio:4/5; }
+    .hero-txt { padding:28px var(--g) 8px; }
+    .perks { grid-template-columns:1fr 1fr; } .perks li { padding:16px; } .perks li:nth-child(2) { border-right:0; } .perks li:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+    .cats { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:44%; overflow-x:auto; scrollbar-width:none; margin-right:calc(-1 * var(--g)); padding-right:var(--g); }
+    .look { grid-template-columns:1fr; }
+    .brands { grid-template-columns:1fr 1fr; } .brands a { min-height:96px; padding:14px; } .brands span { font-size:21px; }
+    .store { grid-template-columns:1fr; } .store figure { min-height:0; aspect-ratio:4/5; }
+    .ig { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:600px) {
+    .hero-img { aspect-ratio:3/4; }
+    .hero-txt { padding:24px var(--g) 4px; }
+    .hero small { margin-bottom:10px; }
+    .hero h1 { font-size:44px; }
+    .hero p { font-size:16px; margin:14px 0 22px; }
+    .hero .ctas { flex-direction:column; } .hero .ctas .btn { width:100%; }
+    .perks { margin-top:24px; border-top:1px solid var(--line); }
+    .perks li { padding:14px 16px; } .perks strong { font-size:14px; }
+    .cats { grid-auto-columns:42%; gap:10px; scroll-snap-type:x mandatory; } .cat { scroll-snap-align:start; } .cat span { font-size:19px; }
+    .look h2 { font-size:44px; } .look .lede { margin-bottom:20px; }
+    .look-list li { grid-template-columns:56px 1fr; } .look-list .r { grid-column:2; flex-direction:row; justify-content:space-between; align-items:center; }
+    .look .tot { flex-direction:column; align-items:stretch; } .look .tot .btn { width:100%; }
+    .store .txt { padding:32px 16px 40px; } .store .since { font-size:72px; }
+    .store .ctas { flex-direction:column; } .store .ctas .btn { width:100%; }
+  }
+</style>
+</head>
+<body data-page="home">
+<div id="chrome-top"></div>
+
+<main id="main">
+  <section class="hero" aria-label="In evidenza">
+    <div class="hero-txt">
+      <small>Autunno Inverno 2026</small>
+      <h1>L'inverno, vestito con cura</h1>
+      <p>Cappotti, maglieria in lana e calzature artigianali. Scelti capo per capo in Toscana, dal 1991.</p>
+      <div class="ctas"><a class="btn" href="catalogo.html?nuovi=1">Scopri i nuovi arrivi</a><a class="btn ghost" id="book-hero" href="#" target="_blank" rel="noopener">Prenota consulenza gratuita</a></div>
+    </div>
+    <figure class="hero-img"><img src="media/hero.jpg" alt="Look British attitude: bomber in suede, maglia in lana Shetland, coppola in tweed e velluto a coste" fetchpriority="high" /></figure>
+  </section>
+
+  <ul class="perks" aria-label="Servizi">
+    <li><strong>Ritiro gratuito</strong><span>In Via Trento 60, Poggibonsi</span></li>
+    <li><strong>Spedizione gratuita</strong><span>Per ordini sopra 150 €</span></li>
+    <li><strong>Reso entro 30 giorni</strong><span>Anche in negozio</span></li>
+    <li><strong>Orli su misura</strong><span>Sistemati dalla nostra sarta</span></li>
+  </ul>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><h2>Acquista per categoria</h2></div><a class="link" href="catalogo.html">Tutto il catalogo</a></div>
+    <div class="cats" id="cats"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><h2>Nuovi arrivi</h2><p>I capi appena arrivati in negozio per l'Autunno Inverno.</p></div>
+      <div class="tools"><a class="link" href="catalogo.html?nuovi=1">Vedi tutti</a><div class="arrows"></div></div></div>
+    <div class="rail" id="rail"></div>
+  </div></section>
+
+  <section class="sec" id="look"><div class="wrap">
+    <div class="look">
+      <figure class="vid"><video data-auto muted loop playsinline preload="metadata" aria-label="Video del look British attitude"><source src="media/look.mp4#t=0.1" type="video/mp4" /></video>
+        <button type="button" class="vid-btn" data-vid aria-label="Metti in pausa il video"></button></figure>
+      <div>
+        <h2 id="look-title"></h2>
+        <p class="lede" id="look-text"></p>
+        <ol class="look-list" id="look-list"></ol>
+        <div class="tot"><span>Look completo <strong id="look-total"></strong></span><button class="btn" id="look-add">Aggiungi il look al carrello</button></div>
+        <p class="err" id="look-err" role="status"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="marchi"><div class="wrap">
+    <div class="sec-head"><div><h2>I marchi in negozio</h2><p>Etichette italiane e inglesi che conosciamo bene e che proviamo prima di scegliere.</p></div></div>
+    <div class="logo-wall" id="brands"></div>
+  </div></section>
+
+  <section class="sec" id="negozio"><div class="store">
+    <figure class="vid"><video data-auto muted loop playsinline preload="metadata" aria-label="Video dal negozio Rossi&Rossi"><source src="media/negozio.mp4#t=0.1" type="video/mp4" /></video>
+      <button type="button" class="vid-btn" data-vid aria-label="Metti in pausa il video"></button></figure>
+    <div class="txt">
+      <span class="since">1991</span>
+      <h2>Un negozio di famiglia, in Via Trento</h2>
+      <p>Da oltre trent'anni vestiamo gli uomini di Poggibonsi e della Valdelsa. Ti aiutiamo a trovare la taglia giusta, sistemiamo gli orli e ti consigliamo come abbinare i capi.</p>
+      <ul><li>Consulenza di stile su appuntamento</li><li>Abiti da cerimonia e da sposo</li><li>Orli e piccole modifiche in giornata</li></ul>
+      <div class="ctas"><a class="btn" id="book-store" href="#" target="_blank" rel="noopener">Prenota consulenza gratuita</a><a class="btn ghost" id="maps" href="#" target="_blank" rel="noopener">Indicazioni stradali</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><h2>@rossierossi_menswear</h2><p>Nuovi look ogni settimana sul nostro profilo Instagram.</p></div><a class="link" id="ig-link" href="#" target="_blank" rel="noopener">Seguici su Instagram</a></div>
+    <div class="ig" id="ig"></div>
+  </div></section>
+</main>
+
+<div id="chrome-foot"></div>
+
+<script src="../shared/products.js"></script>
+<script src="assets/b.js"></script>
+<script>
+  const { products, brands, hero, look, categories, store } = RR;
+  const $ = (s) => document.querySelector(s);
+  ["#book-hero", "#book-store"].forEach((s) => ($(s).href = store.booking));
+  $("#maps").href = store.maps; $("#ig-link").href = store.instagram;
+  document.querySelector(".arrows").innerHTML = `<button data-rail="prev" aria-label="Precedenti">${B.ic.left}</button><button data-rail="next" aria-label="Successivi">${B.ic.right}</button>`;
+
+  $("#cats").innerHTML = categories.map((c) => {
+    const list = products.filter((x) => x.cat === c);
+    const p = list.find((x) => !x.isNew) || list[0];
+    return `<a class="cat" href="catalogo.html?cat=${encodeURIComponent(c)}"><figure><img src="${B.small(p.img, 500)}" alt="" loading="lazy" /></figure><div><span>${c}</span></div></a>`;
+  }).join("");
+
+  const fresh = [...products.filter((p) => p.isNew), ...products.filter((p) => !p.isNew && !look.items.includes(p.id))].slice(0, 10);
+  $("#rail").innerHTML = fresh.map((p, i) => B.card(p, { eager: i < 4 })).join("");
+  B.rail($("#rail"));
+
+  // Shop the look con scelta taglie
+  $("#look-title").textContent = look.title;
+  $("#look-text").textContent = look.text;
+  const items = look.items.map(RR.byId);
+  $("#look-list").innerHTML = items.map((p) => `<li><img src="${B.small(p.img, 160)}" alt="" /><div><b>${p.brand}</b><a href="prodotto.html?id=${p.id}">${p.name}</a></div>
+    <div class="r"><span>${eur(p.price)}</span><select data-look="${p.id}" aria-label="Taglia per ${p.name}"><option value="">Taglia</option>${p.sizes.map((s) => `<option ${p.soldOut.includes(s) ? "disabled" : ""}>${s}</option>`).join("")}</select></div></li>`).join("");
+  $("#look-total").textContent = eur(items.reduce((s, p) => s + p.price, 0));
+  $("#look-add").onclick = () => {
+    const sels = [...document.querySelectorAll("[data-look]")];
+    const missing = sels.filter((s) => !s.value);
+    sels.forEach((s) => s.classList.toggle("miss", !s.value));
+    if (missing.length) { $("#look-err").textContent = `Scegli la taglia per ${missing.length === 1 ? "1 capo" : missing.length + " capi"} prima di aggiungere il look.`; missing[0].focus(); return; }
+    $("#look-err").textContent = "";
+    sels.forEach((s, i) => B.add(s.dataset.look, s.value, { silent: i < sels.length - 1 }));
+  };
+  document.addEventListener("change", (e) => { if (e.target.matches("[data-look]")) e.target.classList.remove("miss"); });
+
+  $("#brands").innerHTML = brands.map((b) => `<a href="catalogo.html?brand=${encodeURIComponent(b)}" aria-label="Vedi i capi ${b}">${B.logo(b)}</a>`).join("");
+
+  const igImgs = [RR.hero[0], RR.byId("exton-chelsea").img, RR.hero[3], RR.byId("mulish-peacoat").img];
+  $("#ig").innerHTML = igImgs.map((s, i) => `<a href="${store.instagram}" target="_blank" rel="noopener" aria-label="Post Instagram ${i + 1}"><img src="${B.small(s, 500)}" alt="" loading="lazy" /></a>`).join("");
+</script>
+</body>
+</html>

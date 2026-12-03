@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catalogo — Rossi&amp;Rossi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/b.css" />
+<style>
+  .cat-head { padding:8px 0 28px; }
+  .cat-head h1 { font-family:var(--serif); font-weight:300; font-size:clamp(40px,5vw,72px); line-height:1; letter-spacing:-.025em; }
+  .cat-head p { color:var(--mute); margin-top:10px; }
+  .blogo img { height:40px; width:auto; max-width:220px; object-fit:contain; filter:brightness(0); margin-bottom:16px; }
+  .blogo img.keep { filter:grayscale(1); height:56px; }
+  .blogo .word { display:none; }
+  .tabs { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tabs button { flex:none; padding:9px 16px; border:1px solid var(--line); font-size:14px; background:#fff; }
+  .tabs button:hover { border-color:var(--ink); }
+  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .toolbar { position:sticky; top:68px; z-index:5; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 0; margin:20px 0 28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:14px; }
+  .toolbar .l { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .toolbar select { border:1px solid var(--line); padding:8px 10px; background:#fff; }
+  .pill { display:inline-flex; gap:8px; align-items:center; padding:6px 10px; background:var(--stone); font-size:13px; }
+  .pill button { font-size:15px; line-height:1; color:var(--mute); }
+  .clear { color:var(--mute); border-bottom:1px solid; font-size:13px; }
+  .none { grid-column:1 / -1; padding:64px 0; text-align:center; }
+  .none p { color:var(--mute); margin:8px 0 20px; }
+  .cat-head.has-logo h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  @media (max-width:900px) { .toolbar { top:60px; } }
+  @media (max-width:600px) {
+    .toolbar { top:56px; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0 20px; padding:10px 0; }
+    .toolbar .l { display:contents; }
+    .toolbar select { width:100%; min-height:44px; }
+    #pills { grid-column:1 / -1; grid-row:2; display:flex; gap:10px; align-items:center; }
+    #pills:empty { display:none; }
+    .tabs button { min-height:44px; }
+    .cat-head { padding-bottom:20px; } .cat-head h1 { font-size:40px; }
+  }
+</style>
+</head>
+<body data-page="cat">
+<div id="chrome-top"></div>
+<main id="main" class="wrap">
+  <ol class="crumbs" aria-label="Percorso"><li><a href="index.html">Home</a></li><li id="crumb">Catalogo</li></ol>
+  <div class="cat-head"><div id="blogo" class="blogo" aria-hidden="true"></div><h1 id="title">Tutti i capi</h1><p id="sub"></p></div>
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Categorie"></div>
+  <div class="toolbar">
+    <div class="l"><label for="brand" class="sr">Marchio</label><select id="brand"></select><span id="pills"></span></div>
+    <div class="l"><label for="sort" class="sr">Ordina</label>
+      <select id="sort"><option value="rel">In evidenza</option><option value="new">Novità</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option></select></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<div id="chrome-foot"></div>
+<script src="../shared/products.js"></script>
+<script src="assets/b.js"></script>
+<script>
+  const { products, brands, categories } = RR;
+  const $ = (s) => document.querySelector(s);
+  const qp = new URLSearchParams(location.search);
+  const st = { cat: qp.get("cat") || "", brand: qp.get("brand") || "", nuovi: qp.get("nuovi") === "1", sort: qp.get("sort") || "rel" };
+  $("#brand").innerHTML = `<option value="">Tutti i marchi</option>` + brands.filter((b) => products.some((p) => p.brand === b)).map((b) => `<option>${b}</option>`).join("");
+  function sync() {
+    const q = new URLSearchParams();
+    if (st.cat) q.set("cat", st.cat); if (st.brand) q.set("brand", st.brand); if (st.nuovi) q.set("nuovi", "1"); if (st.sort !== "rel") q.set("sort", st.sort);
+    history.replaceState(null, "", "?" + q.toString());
+  }
+  function render() {
+    let list = products.filter((p) => (!st.cat || p.cat === st.cat) && (!st.brand || p.brand === st.brand) && (!st.nuovi || p.isNew));
+    if (st.sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
+    if (st.sort === "desc") list = [...list].sort((a, b) => b.price - a.price);
+    if (st.sort === "new") list = [...list].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+    const title = st.nuovi ? "Nuovi arrivi" : st.brand && !st.cat ? st.brand : st.cat || "Tutti i capi";
+    $("#title").textContent = title;
+    $("#blogo").innerHTML = st.brand ? B.logo(st.brand) : "";
+    document.querySelector(".cat-head").classList.toggle("has-logo", !!$("#blogo img") && !st.cat && !st.nuovi); $("#crumb").textContent = title; document.title = `${title} — Rossi&Rossi`;
+    $("#sub").textContent = st.nuovi ? "I capi appena arrivati in negozio per l'Autunno Inverno 2026." : "Autunno Inverno 2026 · ritiro gratuito in negozio a Poggibonsi";
+    $("#tabs").innerHTML = [["", "Tutto"], ["__new", "Nuovi arrivi"], ...categories.map((c) => [c, c])].map(([v, l]) => {
+      const on = v === "__new" ? st.nuovi : !st.nuovi && st.cat === v;
+      return `<button aria-pressed="${on}" data-tab="${v}">${l}</button>`;
+    }).join("");
+    $("#brand").value = st.brand; $("#sort").value = st.sort;
+    const pills = [];
+    if (st.brand) pills.push(`<span class="pill">${st.brand}<button data-unset="brand" aria-label="Rimuovi filtro ${st.brand}">×</button></span>`);
+    if (st.cat || st.brand || st.nuovi) pills.push(`<button class="clear" data-unset="all">Azzera filtri</button>`);
+    $("#pills").innerHTML = pills.join(" ");
+    $("#grid").innerHTML = list.length ? list.map((p, i) => B.card(p, { eager: i < 8 })).join("")
+      : `<div class="none"><h2 class="serif" style="font-weight:400;font-size:26px">Nessun capo con questi filtri</h2><p>Questo marchio ha altri capi disponibili in negozio.</p><button class="btn ghost" data-unset="all">Azzera filtri</button></div>`;
+    sync();
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-tab]");
+    if (t) { const v = t.dataset.tab; st.nuovi = v === "__new"; st.cat = v === "__new" ? "" : v; render(); return; }
+    const u = e.target.closest("[data-unset]");
+    if (u) { if (u.dataset.unset === "all") Object.assign(st, { cat: "", brand: "", nuovi: false }); else st[u.dataset.unset] = ""; render(); }
+  });
+  $("#brand").onchange = (e) => { st.brand = e.target.value; render(); };
+  $("#sort").onchange = (e) => { st.sort = e.target.value; render(); };
+  render();
+</script>
+</body>
+</html>

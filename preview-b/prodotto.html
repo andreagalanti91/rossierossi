@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prodotto — Rossi&amp;Rossi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/b.css" />
+<style>
+  .pdp { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(24px,4vw,72px); align-items:start; }
+  .gallery { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .gallery figure { background:var(--stone); overflow:hidden; aspect-ratio:4/5; cursor:zoom-in; }
+  .gallery figure:first-child { grid-column:1 / -1; }
+  .count-g { display:none; }
+
+  .info { position:sticky; top:96px; padding-bottom:24px; }
+  .info .brand { font-size:14px; color:var(--mute); border-bottom:1px solid transparent; }
+  .info .brand:hover { color:var(--ink); border-color:currentColor; }
+  .info h1 { font-family:var(--serif); font-weight:300; font-size:clamp(32px,3.2vw,46px); line-height:1.05; letter-spacing:-.02em; margin:8px 0 14px; }
+  .price { font-size:20px; } .price small { color:var(--mute); font-size:13px; margin-left:6px; }
+  .color { display:flex; align-items:center; gap:10px; margin:24px 0 0; font-size:14px; }
+  .color i { width:22px; height:22px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
+  .size-head { display:flex; justify-content:space-between; align-items:baseline; margin:24px 0 10px; font-size:14px; }
+  .size-head button { border-bottom:1px solid; font-size:13px; }
+  .sizes { display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:8px; }
+  .sizes .sz { min-width:0; height:48px; }
+  .sizes.err .sz:not([disabled]) { border-color:var(--warn); }
+  .stock { font-size:13px; min-height:1.4em; margin:10px 0 18px; color:var(--mute); }
+  .stock.ok { color:var(--ok); } .stock.warn { color:var(--warn); }
+  .add.shake { animation:shake .4s; }
+  @keyframes shake { 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
+  .pick { margin-top:20px; padding:18px; background:var(--stone); display:grid; gap:12px; font-size:14px; }
+  .pick div { display:grid; grid-template-columns:22px 1fr; gap:10px; }
+  .pick svg { width:20px; height:20px; stroke:var(--cypress); fill:none; stroke-width:1.5; }
+  .pick span { color:var(--mute); display:block; font-size:13px; }
+  .help { margin:20px 0 28px; font-size:14px; color:var(--ink-2); }
+
+  .sticky-buy { position:fixed; left:0; right:0; bottom:0; z-index:25; background:#fff; border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:none; align-items:center; gap:12px; transform:translateY(100%); transition:transform .3s var(--ease); }
+  .sticky-buy.on { transform:none; }
+  .sticky-buy div { flex:1; min-width:0; font-size:13px; }
+  .sticky-buy strong { display:block; font-family:var(--serif); font-weight:400; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  dialog { border:0; padding:0; width:min(560px,calc(100% - 32px)); margin:auto; }
+  dialog::backdrop { background:rgba(29,31,26,.4); }
+  .dlg-in { padding:28px; }
+  .dlg-in h2 { font-family:var(--serif); font-weight:400; font-size:28px; margin-bottom:6px; }
+  .dlg-in p { color:var(--mute); font-size:14px; margin-bottom:18px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); }
+  th { font-weight:500; color:var(--mute); }
+  .dlg-close { position:absolute; top:12px; right:12px; }
+  .zoom { width:min(1000px,96vw); background:var(--stone); }
+  .zoom img { max-height:90vh; object-fit:contain; }
+
+  @media (max-width:900px) {
+    .pdp { grid-template-columns:1fr; }
+    .wrap.pdp-wrap { padding:0; }
+    .crumbs { padding-left:var(--g); padding-right:var(--g); }
+    .gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:0; position:relative; }
+    .gallery::-webkit-scrollbar { display:none; }
+    .gallery figure { flex:0 0 100%; scroll-snap-align:start; cursor:default; }
+    .gallery-wrap { position:relative; }
+    .gallery-wrap .count-g { display:block; position:absolute; right:12px; bottom:12px; background:#fff; padding:3px 10px; font-size:12px; }
+    .info { position:static; padding:20px var(--g) 0; }
+    .sticky-buy { display:flex; }
+    body { padding-bottom:72px; }
+  }
+</style>
+</head>
+<body data-page="cat">
+<div id="chrome-top"></div>
+<main id="main">
+  <div class="wrap pdp-wrap">
+    <ol class="crumbs" aria-label="Percorso" id="crumbs"></ol>
+    <div class="pdp">
+      <div class="gallery-wrap"><div class="gallery" id="gallery"></div><span class="count-g" id="gcount">1 / 3</span></div>
+      <div class="info">
+        <a class="brand" id="brand" href="#"></a>
+        <h1 id="name"></h1>
+        <p class="price"><span id="price"></span><small>IVA inclusa</small></p>
+        <p class="color"><i id="swatch"></i><span>Colore <strong id="color" style="font-weight:500"></strong></span></p>
+        <div class="size-head"><span id="size-label">Taglia</span><button type="button" id="guide-btn">Guida alle taglie</button></div>
+        <div class="sizes" id="sizes" role="radiogroup" aria-labelledby="size-label"></div>
+        <p class="stock" id="stock" role="status"></p>
+        <button class="btn block add" id="add">Aggiungi al carrello</button>
+        <div class="pick">
+          <div><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M9 20v-5h6v5"/></svg><p><strong>Ritiro gratuito in negozio</strong><span>Disponibile in Via Trento 60, Poggibonsi. Pronto in 2 ore.</span></p></div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg><p><strong>Spedizione in 2–4 giorni lavorativi</strong><span>Gratuita sopra 150 €, reso entro 30 giorni.</span></p></div>
+        </div>
+        <p class="help">Non sei sicuro della taglia? <a class="link" id="book" href="#" target="_blank" rel="noopener">Prenota una consulenza gratuita in negozio</a></p>
+        <div class="acc">
+          <details open><summary>Descrizione</summary><div class="acc-body" id="desc"></div></details>
+          <details><summary>Dettagli e vestibilità</summary><div class="acc-body"><dl id="specs"></dl></div></details>
+          <details><summary>Spedizioni e resi</summary><div class="acc-body">Ritiro gratuito in negozio. Spedizione con corriere in 2–4 giorni lavorativi, gratuita per ordini sopra 150 €, altrimenti 7 €. Puoi rendere o cambiare il capo entro 30 giorni, anche direttamente in negozio.</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><h2 id="more-title">Completa il look</h2></div><div class="tools"><div class="arrows" id="arrows"></div></div></div>
+    <div class="rail" id="more"></div>
+  </div></section>
+</main>
+
+<div class="sticky-buy" id="sticky"><div><strong id="s-name"></strong><span id="s-meta"></span></div><button class="btn" id="s-add">Aggiungi</button></div>
+
+<dialog id="guide"><div class="dlg-in">
+  <button class="icon-btn dlg-close" id="guide-close" aria-label="Chiudi guida"></button>
+  <h2>Guida alle taglie</h2><p>Misure del corpo in centimetri. In negozio ti aiutiamo a trovare quella giusta.</p>
+  <table id="guide-table"></table>
+</div></dialog>
+<dialog id="zoom" class="zoom"><button class="icon-btn dlg-close" id="zoom-close" aria-label="Chiudi immagine" style="background:#fff"></button><img id="zoom-img" alt="" /></dialog>
+
+<div id="chrome-foot"></div>
+<script src="../shared/products.js"></script>
+<script src="assets/b.js"></script>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const { products, look, store } = RR;
+  const p = RR.byId(new URLSearchParams(location.search).get("id")) || products[0];
+  let size = "";
+  document.title = `${p.name} ${p.brand} — Rossi&Rossi`;
+  const SW = { Tabacco:"#7a5a3a", Sabbia:"#c9b48f", "Blu notte":"#1f2a44", Marrone:"#6b4a33", Cuoio:"#8a5a35", "Testa di moro":"#3e2a20", Nero:"#1a1a1a", Beige:"#d6c6a8", Panna:"#efe8d8", Kaki:"#a89a72", "Lavaggio medio":"#4f6b8f", "Bianco / cuoio":"linear-gradient(135deg,#f4f2ee 50%,#8a5a35 50%)", Cammello:"#b88a5a" };
+
+  $("#crumbs").innerHTML = `<li><a href="index.html">Home</a></li><li><a href="catalogo.html?cat=${encodeURIComponent(p.cat)}">${p.cat}</a></li><li aria-current="page">${p.name}</li>`;
+  const shots = [p.img.replace(/w=\d+/, "w=1200"), RR.crop(p, 0.5, 0.3, 2, 800), RR.crop(p, 0.5, 0.7, 2.2, 800)];
+  $("#gallery").innerHTML = shots.map((s, i) => `<figure data-zoom="${i}"><img src="${s}" alt="${i ? "Dettaglio " + i + " di " : ""}${p.name}, ${p.brand}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} /></figure>`).join("");
+  $("#gcount").textContent = `1 / ${shots.length}`;
+  $("#gallery").addEventListener("scroll", (e) => { const i = Math.round(e.target.scrollLeft / e.target.clientWidth); $("#gcount").textContent = `${i + 1} / ${shots.length}`; }, { passive: true });
+  $("#gallery").addEventListener("click", (e) => { const f = e.target.closest("[data-zoom]"); if (!f || innerWidth <= 900) return; $("#zoom-img").src = shots[+f.dataset.zoom].replace(/w=\d+/, "w=1600"); $("#zoom-img").alt = f.querySelector("img").alt; $("#zoom").showModal(); });
+
+  $("#brand").textContent = p.brand; $("#brand").href = `catalogo.html?brand=${encodeURIComponent(p.brand)}`;
+  $("#name").textContent = p.name; $("#price").textContent = eur(p.price);
+  $("#color").textContent = p.color; $("#swatch").style.background = SW[p.color] || "#ccc";
+  $("#desc").textContent = p.desc;
+  $("#specs").innerHTML = [["Vestibilità", p.fit], ["Composizione", p.comp], ["Prodotto in", p.made], ["Codice", p.id.toUpperCase()]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("#book").href = store.booking;
+  $("#s-name").textContent = p.name;
+
+  $("#sizes").innerHTML = p.sizes.map((s) => { const out = p.soldOut.includes(s); return `<button type="button" class="sz" role="radio" aria-checked="false" aria-pressed="false" data-s="${s}" ${out ? `disabled aria-label="${s}, esaurita"` : ""}>${s}</button>`; }).join("");
+  function updateBuy() {
+    const label = size ? `Aggiungi al carrello · ${eur(p.price)}` : "Aggiungi al carrello";
+    $("#add").textContent = label;
+    $("#s-meta").textContent = size ? `Taglia ${size} · ${eur(p.price)}` : `${eur(p.price)} · scegli la taglia`;
+    $("#s-add").textContent = size ? "Aggiungi" : "Scegli taglia";
+  }
+  $("#sizes").addEventListener("click", (e) => {
+    const b = e.target.closest(".sz:not([disabled])"); if (!b) return;
+    size = b.dataset.s;
+    document.querySelectorAll("#sizes .sz").forEach((x) => { const on = x === b; x.setAttribute("aria-pressed", on); x.setAttribute("aria-checked", on); });
+    $("#sizes").classList.remove("err");
+    const idx = p.sizes.indexOf(size), low = (idx + p.id.length) % 3 === 0;
+    $("#stock").className = "stock " + (low ? "warn" : "ok");
+    $("#stock").textContent = low ? `Taglia ${size}: ultimi 2 pezzi disponibili` : `Taglia ${size}: disponibile, anche in negozio`;
+    updateBuy();
+  });
+  function tryAdd(fromSticky) {
+    if (!size) {
+      $("#sizes").classList.add("err");
+      $("#stock").className = "stock warn"; $("#stock").textContent = "Scegli una taglia per aggiungere il capo al carrello.";
+      const btn = $("#add"); btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+      if (fromSticky) $("#sizes").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("#sizes .sz:not([disabled])").focus({ preventScroll: true });
+      return;
+    }
+    B.add(p.id, size);
+  }
+  $("#add").onclick = () => tryAdd(false);
+  $("#s-add").onclick = () => tryAdd(true);
+  updateBuy();
+
+  // Barra acquisto mobile quando il pulsante principale esce dalla vista
+  const stick = () => { const on = $("#add").getBoundingClientRect().bottom < 0 && innerWidth <= 900; $("#sticky").classList.toggle("on", on); document.body.classList.toggle("buybar", on); };
+  addEventListener("scroll", stick, { passive: true }); stick();
+
+  // Guida taglie
+  const G = p.cat === "Calzature" ? [["Taglia EU", "Lunghezza piede"], ...p.sizes.map((s) => [s, (+s * 0.667).toFixed(1) + " cm"])]
+    : p.cat === "Pantaloni" ? [["Taglia IT", "Vita", "Bacino"], ...p.sizes.map((s) => [s, (+s * 1.7 - 4) + " cm", (+s * 2 + 4) + " cm"])]
+    : [["Taglia", "Petto", "Vita"], ...p.sizes.map((s, i) => [s, (92 + i * 6) + " cm", (78 + i * 6) + " cm"])];
+  $("#guide-table").innerHTML = `<thead><tr>${G[0].map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${G.slice(1).map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("#guide-close").innerHTML = B.ic.close; $("#zoom-close").innerHTML = B.ic.close;
+  $("#guide-btn").onclick = () => $("#guide").showModal();
+  $("#guide-close").onclick = () => $("#guide").close();
+  $("#zoom-close").onclick = () => $("#zoom").close();
+  document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+
+  // Correlati
+  const inLook = look.items.includes(p.id);
+  let more = inLook ? look.items.filter((id) => id !== p.id).map(RR.byId) : [];
+  if (!inLook) { $("#more-title").textContent = "Potrebbe piacerti"; more = [...products.filter((x) => x.id !== p.id && x.cat === p.cat), ...products.filter((x) => x.id !== p.id && x.cat !== p.cat)].slice(0, 8); }
+  $("#more").innerHTML = more.map((x) => B.card(x)).join("");
+  $("#arrows").innerHTML = `<button data-rail="prev" aria-label="Precedenti">${B.ic.left}</button><button data-rail="next" aria-label="Successivi">${B.ic.right}</button>`;
+  B.rail($("#more"));
+</script>
+</body>
+</html>

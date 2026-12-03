@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rossi&amp;Rossi — Indice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#151515; --mute:#8b8b8b; --line:#ececec; --bg:#fff; --soft:#f5f5f5; --rosso:#b3261e; --g:clamp(16px,2.4vw,32px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Familjen Grotesk",sans-serif; font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  :focus-visible { outline:2px solid var(--rosso); outline-offset:2px; }
+
+  .bar { position:sticky; top:0; z-index:20; background:#fff; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:16px var(--g); }
+  .logo { font-weight:700; font-size:22px; letter-spacing:-.03em; display:flex; align-items:center; gap:8px; }
+  .logo .dot { width:12px; height:12px; border-radius:50%; background:var(--rosso); }
+  .top nav { display:flex; gap:22px; font-size:14px; }
+  .top nav a[aria-current] { color:var(--rosso); }
+  .act { display:flex; gap:18px; font-size:14px; align-items:center; }
+  .bag { display:inline-flex; gap:8px; align-items:center; padding:7px 14px; border:1px solid var(--ink); border-radius:999px; }
+  .bag b { font-weight:600; }
+
+  /* La navigazione per marchio è il cuore del layout */
+  .filters { display:flex; gap:8px; overflow-x:auto; padding:4px var(--g) 14px; scrollbar-width:none; border-bottom:1px solid var(--line); }
+  .filters::-webkit-scrollbar { display:none; }
+  .chip { flex:none; padding:7px 14px; border-radius:999px; background:var(--soft); font-size:14px; white-space:nowrap; transition:background .15s,color .15s; }
+  .chip:hover { background:#e9e9e9; }
+  .chip[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .chip sup { font-size:10px; margin-left:3px; color:var(--mute); }
+  .chip[aria-pressed="true"] sup { color:#bbb; }
+
+  .intro { display:grid; grid-template-columns:1fr 1fr; gap:var(--g); align-items:end; padding:clamp(28px,4vw,56px) var(--g) clamp(20px,3vw,32px); }
+  .intro h1 { font-weight:500; font-size:clamp(34px,4.6vw,68px); line-height:1; letter-spacing:-.035em; max-width:14ch; }
+  .intro .side { justify-self:end; text-align:right; color:var(--mute); font-size:14px; }
+  .intro .side strong { display:block; color:var(--ink); font-weight:500; font-size:16px; }
+
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .grid .feature { grid-column:span 2; grid-row:span 2; }
+  .tile { position:relative; background:var(--soft); aspect-ratio:4/5; overflow:hidden; }
+  .feature.tile { aspect-ratio:auto; }
+  .tile > a { display:block; height:100%; }
+  .tile .info { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:end; gap:12px; padding:14px 16px; background:linear-gradient(0deg,rgba(255,255,255,.96),rgba(255,255,255,.9)); }
+  .tile .b { font-weight:600; font-size:14px; }
+  .tile .n { display:block; color:#555; font-size:13px; }
+  .tile .p { font-weight:500; font-size:14px; white-space:nowrap; }
+  .tile .new { position:absolute; top:12px; left:12px; color:var(--rosso); font-size:13px; font-weight:600; }
+  .tile .add { position:absolute; top:10px; right:10px; padding:6px 12px; border-radius:999px; background:#fff; font-size:13px; opacity:0; transition:opacity .2s; }
+  .tile:hover .add, .tile .add:focus-visible { opacity:1; }
+  .tile .add:hover { background:var(--rosso); color:#fff; }
+  .feature .feat-txt { position:absolute; left:16px; top:16px; right:16px; color:#fff; text-shadow:0 1px 12px rgba(0,0,0,.35); }
+  .feature .feat-txt h2 { font-weight:500; font-size:clamp(28px,3.6vw,52px); letter-spacing:-.03em; line-height:1; }
+  .empty { grid-column:1 / -1; background:#fff; padding:60px var(--g); color:var(--mute); }
+
+  .band { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--g); padding:clamp(40px,5vw,72px) var(--g); }
+  .band div { border-top:2px solid var(--ink); padding-top:14px; }
+  .band h3 { font-weight:600; font-size:17px; margin-bottom:4px; }
+  .band p { color:var(--mute); font-size:14px; max-width:34ch; }
+  footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:20px var(--g) 32px; border-top:1px solid var(--line); color:var(--mute); font-size:13px; }
+
+  #cart-drawer { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.2); opacity:0; pointer-events:none; transition:opacity .2s; }
+  #cart-drawer.is-open { opacity:1; pointer-events:auto; }
+  .panel { position:absolute; right:8px; top:8px; bottom:8px; width:min(420px,calc(100% - 16px)); background:#fff; border-radius:14px; display:flex; flex-direction:column; transform:translateX(calc(100% + 16px)); transition:transform .32s cubic-bezier(.2,.7,.2,1); }
+  .is-open .panel { transform:none; }
+  .panel header { display:flex; justify-content:space-between; align-items:center; padding:18px 20px; font-weight:600; font-size:18px; }
+  .panel header button { font-weight:400; font-size:14px; color:var(--mute); }
+  #cart-lines { flex:1; overflow:auto; list-style:none; padding:0 20px; }
+  .cl { display:grid; grid-template-columns:68px 1fr auto; gap:12px; padding:14px 0; border-top:1px solid var(--line); font-size:14px; }
+  .cl img { aspect-ratio:4/5; height:auto; border-radius:6px; background:var(--soft); }
+  .cl-info { display:flex; flex-direction:column; }
+  .cl-brand { font-weight:600; } .cl-meta { color:var(--mute); font-size:13px; }
+  .cl-qty { display:flex; gap:10px; align-items:center; margin-top:6px; }
+  .cl-qty button { width:26px; height:26px; border-radius:50%; background:var(--soft); }
+  .cl-empty { padding:40px 0; color:var(--mute); }
+  .panel .foot { padding:16px 20px 20px; border-top:1px solid var(--line); }
+  .row { display:flex; justify-content:space-between; font-size:16px; margin-bottom:14px; }
+  .checkout { display:block; background:var(--rosso); color:#fff; padding:15px; text-align:center; border-radius:999px; font-weight:500; }
+
+  @media (max-width:900px) {
+    .top nav, .act .hide-m { display:none; }
+    .intro { grid-template-columns:1fr; } .intro .side { justify-self:start; text-align:left; }
+    .grid { grid-template-columns:1fr 1fr; }
+    .grid .feature { grid-row:auto; aspect-ratio:1; }
+    .tile .add { opacity:1; }
+    .tile .info { flex-direction:column; align-items:start; gap:2px; padding:10px 12px; }
+    .band { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="top">
+    <a class="logo" href="#"><span class="dot" aria-hidden="true"></span>Rossi&amp;Rossi</a>
+    <nav aria-label="Sezioni"><a href="#" aria-current="page">Shop</a><a href="#">Cerimonia</a><a href="#">Il negozio</a></nav>
+    <div class="act"><a class="hide-m" href="#">Cerca</a><a class="bag" href="#" data-cart-open>Carrello <b data-cart-count>0</b></a></div>
+  </div>
+  <div class="filters" id="filters" role="toolbar" aria-label="Filtra per marchio"></div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1 id="title">Tutti i capi, Autunno Inverno 2026</h1>
+    <p class="side"><strong id="count"></strong>Via Trento 60, Poggibonsi<br />Ritiro in negozio gratuito</p>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+
+  <div class="band">
+    <div><h3>Dal 1991 a Poggibonsi</h3><p>Un negozio di famiglia per l'uomo, con marchi italiani e inglesi selezionati.</p></div>
+    <div><h3>Prova in negozio</h3><p>Prenota online e ritira in Via Trento 60. Sistemiamo gli orli su misura.</p></div>
+    <div><h3>Cerimonia</h3><p>Abiti da sposo e da cerimonia su appuntamento, con consulenza dedicata.</p></div>
+  </div>
+</main>
+<footer><span>© Rossi&amp;Rossi — Demo di presentazione</span><a href="https://www.instagram.com/rossierossi_menswear/">Instagram</a></footer>
+
+<div id="cart-drawer" aria-hidden="true">
+  <aside class="panel" role="dialog" aria-label="Carrello">
+    <header>Carrello <button data-cart-close>Chiudi</button></header>
+    <ul id="cart-lines"></ul>
+    <div class="foot"><div class="row"><span>Totale</span><strong id="cart-total">€0</strong></div><a class="checkout" href="#">Vai alla cassa</a></div>
+  </aside>
+</div>
+
+<script src="../shared/products.js"></script>
+<script src="../shared/ui.js"></script>
+<script>
+  const { products, brands, hero } = RR;
+  let active = "Tutti";
+  const withItems = brands.filter((b) => products.some((p) => p.brand === b));
+  function chips() {
+    document.getElementById("filters").innerHTML = ["Tutti", ...withItems].map((b) => {
+      const n = b === "Tutti" ? products.length : products.filter((p) => p.brand === b).length;
+      return `<button class="chip" aria-pressed="${b === active}" data-brand="${b}">${b}<sup>${n}</sup></button>`;
+    }).join("");
+  }
+  function tile(p, i) {
+    return `<article class="tile"><a href="#"><img src="${p.img}" alt="${p.name} ${p.brand}" loading="${i < 6 ? "eager" : "lazy"}" /></a>
+      ${p.isNew ? '<span class="new">Nuovo</span>' : ""}<button class="add" data-add="${p.id}">Aggiungi</button>
+      <div class="info"><div><span class="b">${p.brand}</span><span class="n">${p.name}</span></div><span class="p">${eur(p.price)}</span></div></article>`;
+  }
+  function grid() {
+    const list = active === "Tutti" ? products : products.filter((p) => p.brand === active);
+    const g = document.getElementById("grid");
+    let html = "";
+    if (active === "Tutti") {
+      html += `<article class="tile feature"><img src="${hero[3]}" alt="Uomo con cappotto grigio e sciarpa" /><div class="feat-txt"><h2>Cappotti e giubbotti per l'inverno</h2></div></article>`;
+    }
+    html += list.map(tile).join("") || `<p class="empty">Nessun capo per questo marchio online. Lo trovi in negozio.</p>`;
+    g.innerHTML = html;
+    document.getElementById("title").textContent = active === "Tutti" ? "Tutti i capi, Autunno Inverno 2026" : active;
+    document.getElementById("count").textContent = `${list.length} ${list.length === 1 ? "capo" : "capi"}`;
+  }
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-brand]"); if (!c) return;
+    active = c.dataset.brand; chips(); grid();
+  });
+  chips(); grid();
+</script>
+</body>
+</html>
